@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Venezuela | Cortes, Barba y Estilo en Maracay</title>
+    <meta name="description" content="Barbería Venezuela en Parada Torre Banvenez II, C.C. La Soledad, Avenida Las Delicias, Maracay, Aragua. Cortes clásicos y modernos, ritual de barba y zona bar.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Oswald & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Configuración de Paleta: Negro, Gris, Azul Clásico, Rojo Carmesí y Blanco -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Oswald"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        pitch: {
+                            pure: '#000000',
+                            DEFAULT: '#0B0C0E',
+                        },
+                        charcoal: {
+                            DEFAULT: '#14161A',
+                            card: '#1C1F24',
+                            elevated: '#252930',
+                            border: '#323741'
+                        },
+                        barberblue: {
+                            DEFAULT: '#1D4ED8',
+                            bright: '#2563EB',
+                            light: '#60A5FA',
+                            dark: '#1E3A8A'
+                        },
+                        barberred: {
+                            DEFAULT: '#DC2626',
+                            bright: '#EF4444',
+                            dark: '#991B1B'
+                        },
+                        whatsapp: {
+                            DEFAULT: '#25D366',
+                            dark: '#1EBE5D'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Barra de desplazamiento personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0C0E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2563EB;
+            border-radius: 9999px;
+        }
+        .navbar-glass-barber {
+            background: rgba(11, 12, 14, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Franjas animadas de poste de barbero (cabecera y pie de página) */
+        @keyframes barberPoleScroll {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 56px 0;
+            }
+        }
+        .barber-pole-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #DC2626 0px,
+                #DC2626 10px,
+                #FFFFFF 10px,
+                #FFFFFF 20px,
+                #1D4ED8 20px,
+                #1D4ED8 30px,
+                #FFFFFF 30px,
+                #FFFFFF 40px
+            );
+            background-size: 56px 56px;
+            animation: barberPoleScroll 2.2s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-pitch text-white font-sans antialiased selection:bg-barberblue selection:text-white overflow-x-hidden">
+
+    <!-- CONFIGURACIÓN DE CONTACTO OFICIAL -->
+    <script>
+        const WHATSAPP_NUMBER = "584243801500";
+    </script>
+
+    <!-- ENCABEZADO FIJO CON FRANJA DE POSTE DE BARBERO -->
+    <header class="fixed top-0 inset-x-0 z-40 navbar-glass-barber shadow-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <a href="#inicio" class="flex items-center gap-3 shrink-0 group">
+                    <!-- Emblema Barbería Venezuela -->
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-barberblue text-white flex items-center justify-center shadow-md shadow-barberblue/30 group-hover:bg-barberred transition-colors">
+                        <span class="font-display font-bold text-lg tracking-wider">BV</span>
+                    </div>
+                    <span class="font-display text-lg sm:text-xl font-bold uppercase tracking-wide text-white leading-none whitespace-nowrap">
+                        Barbería <span class="text-barberblue-light">Venezuela</span>
+                    </span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300 shrink-0">
+                    <a href="#servicios" class="hover:text-white transition-colors">Servicios</a>
+                    <a href="#experiencia" class="hover:text-white transition-colors">Experiencia</a>
+                    <a href="#resenas" class="hover:text-white transition-colors">Reseñas</a>
+                    <a href="#ubicacion" class="hover:text-white transition-colors">Ubicación</a>
+                </nav>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a
+                        id="nav-whatsapp-btn"
+                        href="https://wa.me/584243801500?text=Hola%20Barber%C3%ADa%20Venezuela%2C%20quisiera%20agendar%20una%20cita"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hidden sm:inline-flex items-center gap-2 bg-barberblue hover:bg-barberblue-bright text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-colors shadow-sm shadow-barberblue/30">
+                        <span>Reservar Cita</span>
+                    </a>
+
+                    <button
+                        type="button"
+                        id="mobile-menu-btn"
+                        aria-label="Abrir menú de navegación"
+                        class="md:hidden p-2.5 rounded-xl bg-charcoal-elevated text-white border border-charcoal-border hover:border-barberblue transition-colors">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="4" y1="6" x2="20" y2="6"/>
+                            <line x1="4" y1="12" x2="20" y2="12"/>
+                            <line x1="4" y1="18" x2="20" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Franja animada inferior de poste de barbero -->
+        <div class="h-1.5 w-full barber-pole-stripe"></div>
+
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-charcoal-border px-4 pt-2 pb-5 space-y-1 shadow-2xl">
+            <a href="#servicios" class="mobile-link block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-charcoal-elevated hover:text-white font-semibold text-sm">Servicios</a>
+            <a href="#experiencia" class="mobile-link block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-charcoal-elevated hover:text-white font-semibold text-sm">Experiencia</a>
+            <a href="#resenas" class="mobile-link block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-charcoal-elevated hover:text-white font-semibold text-sm">Reseñas</a>
+            <a href="#ubicacion" class="mobile-link block px-3.5 py-2.5 rounded-xl text-slate-200 hover:bg-charcoal-elevated hover:text-white font-semibold text-sm">Ubicación y Horarios</a>
+            <div class="pt-2">
+                <a
+                    id="mobile-whatsapp-btn"
+                    href="https://wa.me/584243801500?text=Hola%20Barber%C3%ADa%20Venezuela%2C%20quisiera%20agendar%20una%20cita"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="block text-center bg-barberblue text-white font-bold py-3 rounded-full text-sm">
+                    Reservar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION CON FOTOGRAFÍA DE BARBERÍA DETRÁS DEL TEXTO -->
+    <section id="inicio" class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 bg-pitch-pure overflow-hidden border-b border-charcoal-border">
+        <!-- Fotografía de fondo de salón de barbería -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <img
+                src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=2000&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0B0C0E/2563EB?text=Barberia+Venezuela+Maracay';"
+                alt="Interior clásico y moderno de Barbería Venezuela en Maracay"
+                class="w-full h-full object-cover object-center opacity-55">
+            <!-- Superposición oscura para máxima legibilidad del texto -->
+            <div class="absolute inset-0 bg-gradient-to-br from-black/88 via-pitch/78 to-black/82"></div>
+        </div>
+
+        <!-- Luces sutiles en azul y rojo -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-barberblue/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+        <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] bg-barberred/10 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Columna Izquierda: Tipografía Editorial y Llamados a la Acción (7 columnas) -->
+                <div class="lg:col-span-7 text-left">
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-bold uppercase text-white leading-[1.08] tracking-tight mb-5 drop-shadow-sm">
+                        Cortes de precisión, <span class="text-barberblue-light">ritual de barba</span> y buen ambiente en Las Delicias.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl mb-8">
+                        En <strong class="text-white font-semibold">Barbería Venezuela</strong> cuidamos cada detalle de tu imagen. Disfruta de atención personalizada, maestros barberos y nuestra zona bar en el C.C. La Soledad.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-9">
+                        <a
+                            id="hero-whatsapp-btn"
+                            href="https://wa.me/584243801500?text=Hola%20Barber%C3%ADa%20Venezuela%2C%20quisiera%20agendar%20una%20cita"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold px-7 py-4 rounded-full shadow-lg shadow-whatsapp/25 transition-all hover:-translate-y-0.5 text-sm sm:text-base">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span>Agendar por WhatsApp</span>
+                        </a>
+
+                        <a
+                            href="#servicios"
+                            class="inline-flex items-center justify-center gap-2 bg-charcoal-card/90 hover:bg-barberblue text-white font-bold px-7 py-4 rounded-2xl border border-charcoal-border hover:border-barberblue transition-all hover:-translate-y-0.5 text-sm sm:text-base">
+                            <span>Ver Servicios</span>
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <polyline points="19 12 12 19 5 12"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Barra de pilares en formato Glassmorphism -->
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-6 border-t border-white/15">
+                        <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3">
+                            <span class="block text-barberblue-light font-bold text-xs sm:text-sm">Cortes & Barba</span>
+                            <span class="block text-slate-300 text-[11px] sm:text-xs mt-0.5">Estilo clásico y urbano</span>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3">
+                            <span class="block text-barberred-bright font-bold text-xs sm:text-sm">Zona Bar</span>
+                            <span class="block text-slate-300 text-[11px] sm:text-xs mt-0.5">Bebidas y buen ambiente</span>
+                        </div>
+                        <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl px-3 py-2.5 sm:px-4 sm:py-3">
+                            <span class="block text-white font-bold text-xs sm:text-sm">Atención VIP</span>
+                            <span class="block text-slate-300 text-[11px] sm:text-xs mt-0.5">C.C. La Soledad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Composición Visual Enmarcada + Tarjeta Flotante (5 columnas) -->
+                <div class="lg:col-span-5 relative pb-6 sm:pb-4">
+                    <div class="relative rounded-3xl p-2.5 bg-white/5 backdrop-blur-md border border-white/20 shadow-2xl">
+                        <div class="aspect-[4/4] sm:aspect-[4/3] lg:aspect-[4/4.5] rounded-2xl overflow-hidden relative bg-charcoal-card">
+                            <img
+                                src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x900/14161A/2563EB?text=Barberia+Venezuela';"
+                                alt="Barbero realizando corte de precisión con tijera y navaja en Barbería Venezuela"
+                                class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        </div>
+
+                        <!-- Tarjeta flotante inferior sobre la fotografía con horarios oficiales -->
+                        <div class="mt-3 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-5 sm:right-5 bg-charcoal-card/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 shadow-2xl border border-charcoal-border flex items-center justify-between gap-3">
+                            <div class="flex items-start gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-barberblue/20 text-barberblue-light flex items-center justify-center shrink-0 mt-0.5 border border-barberblue/40">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-[11px] font-bold text-barberblue-light uppercase tracking-wider">Horario Oficial</p>
+                                    <p class="text-xs font-semibold text-white mt-1">Lun – Sáb: 8:00 a.m. – 9:00 p.m.</p>
+                                    <p class="text-xs font-semibold text-barberred-bright mt-0.5">Domingo: 9:45 a.m. – 9:00 p.m.</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-barberred text-white text-xs font-bold shrink-0">
+                                Las Delicias
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SERVICIOS & EXPERIENCIA -->
+    <section id="servicios" class="py-16 sm:py-20 bg-charcoal border-b border-charcoal-border">
+        <div id="experiencia" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="w-2 h-2 rounded-full bg-barberred"></span>
+                        <span class="text-barberblue-light font-bold text-xs uppercase tracking-widest">Estilo & Hospitalidad</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white tracking-tight">Servicios y Experiencia</h2>
+                </div>
+                <p class="text-slate-300 text-sm sm:text-base max-w-md">
+                    Un espacio pensado para que cada visita sea cómoda, precisa y placentera en el corazón de Las Delicias.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- 1. Cortes Clásicos y Modernos -->
+                <article class="bg-charcoal-card rounded-3xl overflow-hidden border border-charcoal-border hover:border-barberblue transition-all flex flex-col shadow-lg group">
+                    <div class="aspect-[16/10] overflow-hidden bg-charcoal-elevated relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/1C1F24/2563EB?text=Cortes+Clasicos+y+Modernos';"
+                            alt="Degradado y corte de cabello profesional en Barbería Venezuela"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-barberblue text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                            Cortes & Estilo
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white mb-2">Cortes Clásicos y Modernos</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Degradados (*fades*), cortes a tijera y estilos personalizados adaptados a tus facciones con acabados impecables a navaja.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Perfilado y Ritual de Barba -->
+                <article class="bg-charcoal-card rounded-3xl overflow-hidden border border-charcoal-border hover:border-barberred transition-all flex flex-col shadow-lg group">
+                    <div class="aspect-[16/10] overflow-hidden bg-charcoal-elevated relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/1C1F24/DC2626?text=Perfilado+y+Ritual+de+Barba';"
+                            alt="Herramientas de barbería, navaja y cuidado profesional de barba"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-barberred text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                            Cuidado de Barba
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white mb-2">Perfilado y Ritual de Barba</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Diseño, rebaje y afeitado tradicional con toalla caliente, aceites hidratantes y bálsamos para un acabado limpio y definido.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Zona Bar & Ambiente -->
+                <article class="bg-charcoal-card rounded-3xl overflow-hidden border border-charcoal-border hover:border-barberblue transition-all flex flex-col shadow-lg group">
+                    <div class="aspect-[16/10] overflow-hidden bg-charcoal-elevated relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/1C1F24/60A5FA?text=Zona+Bar+en+Barberia+Venezuela';"
+                            alt="Área de bar y bebidas dentro de Barbería Venezuela"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-white text-pitch-pure text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                            Zona Bar
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white mb-2">Zona Bar en el Local</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Mucho más que una barbería: disfruta de nuestra barra de bebidas mientras esperas tu turno o compartes un buen momento después de tu corte.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Atención Dedicada y Profesionales -->
+                <article class="bg-charcoal-card rounded-3xl overflow-hidden border border-charcoal-border hover:border-barberred transition-all flex flex-col shadow-lg group">
+                    <div class="aspect-[16/10] overflow-hidden bg-charcoal-elevated relative">
+                        <img
+                            src="https://images.unsplash.com/photo-1532710093739-9470acff878f?auto=format&fit=crop&w=1000&q=85"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/1C1F24/EF4444?text=Atencion+Dedicada';"
+                            alt="Sillones de barbería listos para atención personalizada"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-barberblue text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
+                            Equipo Profesional
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl sm:text-2xl font-bold uppercase text-white mb-2">Atención Esmerada y Cordial</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Un equipo reconocido por nuestros clientes por su trato cercano, puntualidad y dedicación para que cada visita sea agradable.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN RESEÑAS VERIFICADAS DE GOOGLE -->
+    <section id="resenas" class="py-16 sm:py-20 bg-pitch border-b border-charcoal-border">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="w-2 h-2 rounded-full bg-barberblue"></span>
+                        <span class="text-barberred-bright font-bold text-xs uppercase tracking-widest">Opiniones de Clientes</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white tracking-tight">Lo que dicen quienes nos visitan</h2>
+                </div>
+                <div class="bg-charcoal-card border border-charcoal-border rounded-2xl px-5 py-3 flex items-center gap-3 self-start md:self-auto">
+                    <span class="font-display text-3xl font-bold text-white">4,8</span>
+                    <div>
+                        <div class="flex text-barberblue-light text-sm">★★★★★</div>
+                        <p class="text-xs text-slate-300">85 reseñas en Google</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Reseña 1 -->
+                <div class="bg-charcoal-card rounded-3xl p-6 border border-charcoal-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-barberblue-light text-sm tracking-wider">★★★★★</span>
+                            <span class="text-xs text-slate-400">Local Guide</span>
+                        </div>
+                        <p class="text-slate-200 text-sm leading-relaxed italic">
+                            "Excelente atención. Se esmeran en que tu visita sea agradable y placentera. Y si van busquen a Keith, es excelente barbera. Bueno, todos lo son. Tienen Bar para que te distraigas."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-charcoal-border">
+                        <p class="font-bold text-white text-sm">Gustavo Alexis González</p>
+                        <p class="text-xs text-slate-400">Cliente verificado</p>
+                    </div>
+                </div>
+
+                <!-- Reseña 2 -->
+                <div class="bg-charcoal-card rounded-3xl p-6 border border-charcoal-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-barberblue-light text-sm tracking-wider">★★★★★</span>
+                            <span class="text-xs text-slate-400">Local Guide</span>
+                        </div>
+                        <p class="text-slate-200 text-sm leading-relaxed italic">
+                            "Muy buen sitio y buena gente trabaja. Excelente servicio y ambiente en plena Avenida Las Delicias."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-charcoal-border">
+                        <p class="font-bold text-white text-sm">Luiyi Romero</p>
+                        <p class="text-xs text-slate-400">Cliente verificado</p>
+                    </div>
+                </div>
+
+                <!-- Reseña 3 -->
+                <div class="bg-charcoal-card rounded-3xl p-6 border border-charcoal-border flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-barberblue-light text-sm tracking-wider">★★★★★</span>
+                            <span class="text-xs text-slate-400">Local Guide</span>
+                        </div>
+                        <p class="text-slate-200 text-sm leading-relaxed italic">
+                            "Patrocinantes de mi travesía por los llanos venezolanos en bicicleta saliendo desde Maracay hasta el río Cinaruco. Un equipo comprometido con el deporte y la comunidad."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-charcoal-border">
+                        <p class="font-bold text-white text-sm">Dos Ruedas Un Camino</p>
+                        <p class="text-xs text-slate-400">Cliente verificado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN UBICACIÓN Y HORARIO + MAPA INCRUSTADO -->
+    <section id="ubicacion" class="py-16 sm:py-20 bg-charcoal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+                <div class="lg:col-span-5 bg-charcoal-card rounded-3xl p-6 sm:p-8 border border-charcoal-border shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2.5 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-barberred"></span>
+                            <span class="text-barberblue-light font-bold text-xs uppercase tracking-widest">Visítanos en Maracay</span>
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-white mb-6">Ubicación y Horario</h2>
+
+                        <div class="space-y-6">
+                            <!-- Dirección -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-barberblue/20 text-barberblue-light flex items-center justify-center shrink-0 mt-0.5 border border-barberblue/40">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-sm">Dirección</h3>
+                                    <p class="text-slate-300 text-sm mt-0.5 leading-relaxed">
+                                        Parada Torre Banvenez II, C.C. La Soledad, Avenida Las Delicias, Maracay 2101, Aragua
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Horarios Oficiales -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-barberred text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                                <div class="w-full">
+                                    <h3 class="font-bold text-white text-sm">Horario de Atención</h3>
+                                    <div class="mt-2 bg-charcoal-elevated p-3.5 rounded-2xl border border-charcoal-border space-y-2 text-xs sm:text-sm">
+                                        <div class="flex justify-between gap-2">
+                                            <span class="text-slate-300">Lunes a Sábado:</span>
+                                            <span class="font-bold text-white">8:00 a.m. – 9:00 p.m.</span>
+                                        </div>
+                                        <div class="flex justify-between gap-2 pt-1.5 border-t border-charcoal-border">
+                                            <span class="text-slate-300">Domingo:</span>
+                                            <span class="font-bold text-barberblue-light">9:45 a.m. – 9:00 p.m.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Teléfono & Citas -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-barberblue/20 text-barberblue-light flex items-center justify-center shrink-0 mt-0.5 border border-barberblue/40">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-white text-sm">Teléfono & Citas</h3>
+                                    <div class="mt-1.5">
+                                        <a href="tel:+584243801500" class="text-barberblue-light hover:text-white font-bold text-base transition-colors">
+                                            +58 424-3801500
+                                        </a>
+                                    </div>
+                                    <div class="mt-1.5">
+                                        <a
+                                            id="location-whatsapp-link"
+                                            href="https://wa.me/584243801500?text=Hola%20Barber%C3%ADa%20Venezuela%2C%20quisiera%20agendar%20una%20cita"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="inline-flex items-center gap-1.5 text-whatsapp hover:underline font-bold text-xs sm:text-sm">
+                                            <span>Escribir por WhatsApp (+58 424-3801500)</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-charcoal-border space-y-3">
+                        <a
+                            id="location-whatsapp-btn"
+                            href="https://wa.me/584243801500?text=Hola%20Barber%C3%ADa%20Venezuela%2C%20quisiera%20agendar%20una%20cita"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3.5 px-5 rounded-full flex items-center justify-center gap-2.5 transition-all text-sm shadow-sm">
+                            <span>Reservar Turno por WhatsApp</span>
+                        </a>
+
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=Barberia+Venezuela+CC+La+Soledad+Avenida+Las+Delicias+Maracay+Aragua"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full bg-barberblue hover:bg-barberblue-bright text-white font-bold py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2.5 transition-all text-sm shadow-sm">
+                            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                            <span>Abrir en Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa incrustado -->
+                <div class="lg:col-span-7 bg-charcoal-card rounded-3xl p-2 border border-charcoal-border shadow-xl min-h-[340px] sm:min-h-[430px] flex flex-col">
+                    <div class="relative w-full h-full flex-1 rounded-2xl overflow-hidden bg-charcoal-elevated">
+                        <iframe
+                            title="Mapa de ubicación de Barbería Venezuela en C.C. La Soledad, Avenida Las Delicias, Maracay"
+                            src="https://maps.google.com/maps?q=CC%20La%20Soledad%20Avenida%20Las%20Delicias%20Maracay%20Aragua&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-full min-h-[340px] border-0"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER INSTITUCIONAL CON FRANJA SUPERIOR DE POSTE DE BARBERO -->
+    <footer class="bg-pitch-pure text-white">
+        <div class="h-1.5 w-full barber-pole-stripe"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-barberblue text-white flex items-center justify-center font-display font-bold text-sm">
+                    BV
+                </div>
+                <span class="font-display text-lg font-bold uppercase tracking-wide text-white">Barbería Venezuela</span>
+            </div>
+            <p class="text-xs text-slate-300 text-center sm:text-right">
+                Parada Torre Banvenez II, C.C. La Soledad, Av. Las Delicias, Maracay • Tel: +58 424-3801500 • Lun–Sáb 8 a.m.–9 p.m. | Dom 9:45 a.m.–9 p.m.
+            </p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS: ENLACES DE WHATSAPP Y MENÚ MÓVIL -->
+    <script>
+        const defaultMsg = encodeURIComponent('Hola Barbería Venezuela, quisiera agendar una cita');
+        ['nav-whatsapp-btn', 'mobile-whatsapp-btn', 'hero-whatsapp-btn', 'location-whatsapp-link', 'location-whatsapp-btn'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${defaultMsg}`;
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
